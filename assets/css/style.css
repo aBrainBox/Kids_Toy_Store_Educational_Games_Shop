@@ -376,10 +376,10 @@ h1, h2, h3, h4, h5, h6,
   z-index: 2;
 }
 
-.badge-stem { background: var(--purple-accent); color: #ffffff; }
+.badge-stem { background: var(--primary-color); color: #ffffff; }
 .badge-sale { background: var(--secondary-color); color: #ffffff; }
-.badge-new { background: var(--highlight-color); color: #ffffff; }
-.badge-age { background: var(--accent-color); color: #1e293b; }
+.badge-new { background: var(--primary-color); color: #ffffff; }
+.badge-age { background: var(--secondary-color); color: #ffffff; }
 
 .toy-actions-overlay {
   position: absolute;
@@ -445,16 +445,18 @@ h1, h2, h3, h4, h5, h6,
 
 .toy-title a {
   color: inherit;
+  text-decoration: none !important;
 }
 .toy-title a:hover {
   color: var(--primary-color);
+  text-decoration: none !important;
 }
 
 .toy-rating {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #f59e0b;
+  color: var(--primary-color);
   font-size: 0.85rem;
   margin-bottom: 12px;
 }
@@ -513,12 +515,23 @@ h1, h2, h3, h4, h5, h6,
   box-shadow: var(--shadow-sm);
   transition: all 0.3s ease;
   display: block;
+  text-decoration: none !important;
+  color: var(--text-primary);
+}
+
+.cat-card,
+.cat-card:hover,
+.cat-card:focus,
+.cat-card:active,
+.cat-card * {
+  text-decoration: none !important;
 }
 
 .cat-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-md);
   border-color: var(--primary-color);
+  color: var(--primary-color);
 }
 
 .cat-icon-wrapper {
@@ -715,6 +728,56 @@ h1, h2, h3, h4, h5, h6,
   margin-top: 60px;
 }
 
+/* Footer Social Media Links & Hover Actions */
+.footer-social-link,
+a.hover-text-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary) !important;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none !important;
+}
+
+a.hover-text-white:hover,
+.footer-social-link:hover {
+  background: var(--primary-color) !important;
+  color: #ffffff !important;
+  border-color: var(--primary-color) !important;
+  transform: translateY(-4px) scale(1.12);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+a.hover-text-white:has(.fa-facebook-f):hover {
+  background: #1877F2 !important;
+  border-color: #1877F2 !important;
+  box-shadow: 0 6px 16px rgba(24, 119, 242, 0.4);
+}
+
+a.hover-text-white:has(.fa-instagram):hover {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%) !important;
+  border-color: #dc2743 !important;
+  box-shadow: 0 6px 16px rgba(220, 39, 67, 0.4);
+}
+
+a.hover-text-white:has(.fa-youtube):hover {
+  background: #FF0000 !important;
+  border-color: #FF0000 !important;
+  box-shadow: 0 6px 16px rgba(255, 0, 0, 0.4);
+}
+
+a.hover-text-white:has(.fa-pinterest):hover {
+  background: #BD081C !important;
+  border-color: #BD081C !important;
+  box-shadow: 0 6px 16px rgba(189, 8, 28, 0.4);
+}
+
 /* Modals & Quick View */
 .modal-content {
   border-radius: var(--radius-lg);
@@ -733,4 +796,109 @@ h1, h2, h3, h4, h5, h6,
 @media (max-width: 576px) {
   .age-pill { padding: 8px 16px; font-size: 0.85rem; }
   .btn-toy-primary, .btn-toy-secondary { padding: 10px 20px; font-size: 0.9rem; }
+}
+
+/* Input Placeholder styling */
+::placeholder,
+.form-control::placeholder,
+.form-select::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+/* Tablet Viewport (768px - 1024px) 2-Card Row Alignment */
+@media (min-width: 768px) and (max-width: 1024px) {
+  #featuredProductsGrid > .product-filter-item {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    width: 50% !important;
+  }
+}
+
+/* Account Role Select Buttons Uniform Sizing */
+.role-select-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 44px !important;
+  white-space: nowrap !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  padding: 6px 6px !important;
+  text-align: center !important;
+}
+
+@media (max-width: 1024px) {
+  .role-select-btn {
+    font-size: 0.78rem !important;
+    padding: 6px 2px !important;
+  }
+}
+
+/* Home 2 Developmental Milestones & Trusted Brands 3 Cards Per Row on 768px - 1024px Views */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .milestones-grid > [class*="col-"],
+  .brands-grid > [class*="col-"] {
+    flex: 0 0 33.333333% !important;
+    max-width: 33.333333% !important;
+    width: 33.333333% !important;
+  }
+}
+
+/* Sidebar Filter Apply Button Single Line Rule */
+.filter-apply-btn {
+  white-space: nowrap !important;
+  text-wrap: nowrap !important;
+  word-break: keep-all !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0.88rem !important;
+  padding: 10px 10px !important;
+  gap: 4px !important;
+}
+
+@media (max-width: 1200px) {
+  .filter-apply-btn {
+    font-size: 0.82rem !important;
+    padding: 8px 6px !important;
+    letter-spacing: -0.2px !important;
+  }
+}
+
+/* Back to Top Floating Button */
+.back-to-top-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease;
+  z-index: 9999;
+}
+
+.back-to-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+  background: var(--secondary-color);
+  color: #ffffff;
+  transform: translateY(-4px) scale(1.1);
+  box-shadow: 0 8px 25px rgba(236, 72, 153, 0.45);
 }

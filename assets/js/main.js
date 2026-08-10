@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initToyFinderWidget();
   initContactForm();
   initNewsletterForm();
+  initBackToTopButton();
 });
 
 // Update Badge Counters
@@ -201,6 +202,35 @@ function initNewsletterForm() {
       e.preventDefault();
       showToast('🎉 Subscribed! Enjoy 15% OFF your first toy order.', 'success');
       form.reset();
+    });
+  });
+}
+
+// Back to Top Button Handler
+function initBackToTopButton() {
+  let btn = document.getElementById('backToTopBtn');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.id = 'backToTopBtn';
+    btn.className = 'back-to-top-btn';
+    btn.setAttribute('title', 'Back to Top');
+    btn.setAttribute('aria-label', 'Back to Top');
+    btn.innerHTML = '<i class="fas fa-chevron-up"></i>';
+    document.body.appendChild(btn);
+  }
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  });
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
     });
   });
 }

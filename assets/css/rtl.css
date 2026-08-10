@@ -122,3 +122,23 @@
   right: auto;
   left: 20px;
 }
+
+/* Accordion & FAQ RTL Rules */
+[dir="rtl"] .accordion-button {
+  text-align: right !important;
+  flex-direction: row-reverse !important;
+  justify-content: space-between !important;
+  padding-right: 1.5rem !important;
+  padding-left: 1.5rem !important;
+}
+
+[dir="rtl"] .accordion-button::after {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+/* Back to Top RTL Position */
+[dir="rtl"] .back-to-top-btn {
+  right: auto !important;
+  left: 30px !important;
+}
