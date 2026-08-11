@@ -234,3 +234,21 @@ function initBackToTopButton() {
     });
   });
 }
+
+// Toggle Password Visibility Handler
+function togglePasswordVisibility(btn) {
+  const inputGroup = btn.closest('.input-group');
+  if (!inputGroup) return;
+  const input = inputGroup.querySelector('input');
+  const icon = btn.querySelector('i');
+  if (input && icon) {
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.classList.replace('fa-eye', 'fa-eye-slash');
+    } else {
+      input.type = 'password';
+      icon.classList.replace('fa-eye-slash', 'fa-eye');
+    }
+  }
+}
+
