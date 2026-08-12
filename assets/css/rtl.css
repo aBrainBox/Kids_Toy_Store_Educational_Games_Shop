@@ -123,10 +123,17 @@
   left: 20px;
 }
 
+/* Form Select RTL */
+[dir="rtl"] .form-select {
+  background-position: left 0.75rem center !important;
+  padding-right: 0.75rem !important;
+  padding-left: 2.25rem !important;
+}
+
 /* Accordion & FAQ RTL Rules */
 [dir="rtl"] .accordion-button {
   text-align: right !important;
-  flex-direction: row-reverse !important;
+  flex-direction: row !important;
   justify-content: space-between !important;
   padding-right: 1.5rem !important;
   padding-left: 1.5rem !important;
