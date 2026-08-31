@@ -210,6 +210,20 @@
   color: #0F172A;
 }
 
+[data-theme="dark"] .btn-toy-outline,
+[data-theme="dark"] a.btn-toy-outline,
+[data-theme="dark"] .card a.btn-toy-outline {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  background-color: transparent !important;
+}
+[data-theme="dark"] .btn-toy-outline:hover,
+[data-theme="dark"] a.btn-toy-outline:hover,
+[data-theme="dark"] .card a.btn-toy-outline:hover {
+  background-color: var(--primary-color) !important;
+  color: #0F172A !important;
+}
+
 [data-theme="dark"] .age-pill {
   background: #1E293B;
   border-color: #334155;
