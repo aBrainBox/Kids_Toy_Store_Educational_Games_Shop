@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initNewsletterForm();
   initBackToTopButton();
+  initMobileMenuScrollLock();
 });
 
 // Update Badge Counters
@@ -251,4 +252,187 @@ function togglePasswordVisibility(btn) {
     }
   }
 }
+
+// Mobile & Tablet Navigation Menu Background Scroll Lock
+function initMobileMenuScrollLock() {
+  const navbarCollapse = document.getElementById('navbarMain');
+  if (!navbarCollapse) return;
+
+  const toggler = document.querySelector('.navbar-toggler[data-bs-target="#navbarMain"]') || document.querySelector('.navbar-toggler');
+  const togglerIcon = toggler ? toggler.querySelector('i') : null;
+
+  let scrollPosition = 0;
+  let isLocked = false;
+
+  // Create backdrop element if not already present
+  let backdrop = document.querySelector('.navbar-backdrop');
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.className = 'navbar-backdrop';
+    document.body.appendChild(backdrop);
+  }
+
+  // Prevent background touch scrolling
+  function onTouchMove(e) {
+    if (isLocked) {
+      if (!navbarCollapse.contains(e.target)) {
+        e.preventDefault();
+      }
+    }
+  }
+
+  // Prevent background mouse wheel scrolling
+  function onWheel(e) {
+    if (isLocked) {
+      if (!navbarCollapse.contains(e.target)) {
+        e.preventDefault();
+      }
+    }
+  }
+
+  // Lock position firmly against rogue programmatic scrolls
+  function onScroll() {
+    if (isLocked) {
+      window.scrollTo(0, scrollPosition);
+    }
+  }
+
+  // Prevent background keyboard navigation scrolling
+  function onKeyDown(e) {
+    if (isLocked) {
+      const scrollKeys = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
+      if (scrollKeys.includes(e.key)) {
+        if (!navbarCollapse.contains(document.activeElement)) {
+          e.preventDefault();
+        }
+      }
+    }
+  }
+
+  function lockScroll() {
+    if (isLocked) return;
+    isLocked = true;
+
+    // Capture the exact current scroll depth
+    scrollPosition = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+
+    // Compensate for scrollbar width to prevent horizontal layout shift on screens with visible scrollbars
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    if (scrollbarWidth > 0) {
+      document.documentElement.style.setProperty('--locked-scrollbar-width', `${scrollbarWidth}px`);
+    }
+
+    // Apply scroll lock classes
+    document.documentElement.classList.add('menu-scroll-locked');
+    document.body.classList.add('menu-scroll-locked');
+
+    if (backdrop) {
+      backdrop.classList.add('show');
+    }
+
+    if (togglerIcon) {
+      togglerIcon.classList.remove('fa-bars');
+      togglerIcon.classList.add('fa-times');
+    }
+
+    // Add event listeners with non-passive touchmove/wheel to prevent background scrolling
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('scroll', onScroll, { passive: false });
+    window.addEventListener('keydown', onKeyDown);
+  }
+
+  function unlockScroll() {
+    if (!isLocked) return;
+    isLocked = false;
+
+    // Remove lock classes & custom properties
+    document.documentElement.classList.remove('menu-scroll-locked');
+    document.body.classList.remove('menu-scroll-locked');
+    document.documentElement.style.removeProperty('--locked-scrollbar-width');
+
+    if (backdrop) {
+      backdrop.classList.remove('show');
+    }
+
+    if (togglerIcon) {
+      togglerIcon.classList.remove('fa-times');
+      togglerIcon.classList.add('fa-bars');
+    }
+
+    // Remove event listeners
+    window.removeEventListener('touchmove', onTouchMove);
+    window.removeEventListener('wheel', onWheel);
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('keydown', onKeyDown);
+
+    // Keep page firmly in place at the saved scroll position
+    window.scrollTo({
+      top: scrollPosition,
+      left: 0,
+      behavior: 'instant'
+    });
+  }
+
+  // Trigger lock immediately when mobile/tablet menu begins opening
+  navbarCollapse.addEventListener('show.bs.collapse', () => {
+    if (window.innerWidth < 1200) {
+      lockScroll();
+    }
+  });
+
+  // Restore scroll when menu collapses
+  navbarCollapse.addEventListener('hide.bs.collapse', () => {
+    unlockScroll();
+  });
+
+  navbarCollapse.addEventListener('hidden.bs.collapse', () => {
+    unlockScroll();
+  });
+
+  // Clicking backdrop closes menu and unlocks scroll
+  if (backdrop) {
+    backdrop.addEventListener('click', () => {
+      if (typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
+        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+        bsCollapse.hide();
+      } else {
+        navbarCollapse.classList.remove('show');
+        unlockScroll();
+      }
+    });
+  }
+
+  // When a menu item is selected (nav link, dropdown item, mobile action button):
+  // Close menu and unlock scrolling
+  const navItems = navbarCollapse.querySelectorAll(
+    '.nav-link:not(.dropdown-toggle), .dropdown-item, .btn, .header-action-btn:not(.theme-toggle-btn):not(.rtl-toggle-btn)'
+  );
+
+  navItems.forEach(item => {
+    item.addEventListener('click', () => {
+      if (window.innerWidth < 1200) {
+        if (typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
+          const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+          bsCollapse.hide();
+        } else {
+          navbarCollapse.classList.remove('show');
+          unlockScroll();
+        }
+      }
+    });
+  });
+
+  // Responsive window resize safety: if resized to desktop viewport while open, unlock scroll
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1200 && isLocked) {
+      if (typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
+        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse);
+        bsCollapse.hide();
+      }
+      unlockScroll();
+    }
+  });
+}
+
 

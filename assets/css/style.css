@@ -155,11 +155,16 @@ h1, h2, h3, h4, h5, h6,
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+}
+
+.brand-icon i {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .brand-icon::after {
@@ -169,14 +174,18 @@ h1, h2, h3, h4, h5, h6,
   left: -150%;
   width: 200%;
   height: 200%;
-  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.35), transparent);
   transform: rotate(45deg);
   transition: all 0.6s ease;
 }
 
 .navbar-brand:hover .brand-icon {
-  transform: scale(1.08) rotate(8deg);
-  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.55);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.55);
+}
+
+.navbar-brand:hover .brand-icon i {
+  transform: rotate(12deg) scale(1.1);
 }
 
 .navbar-brand:hover .brand-icon::after {
@@ -977,6 +986,100 @@ a.hover-text-white:has(.fa-pinterest):hover {
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-bottom-left-radius: 12px;
+  }
+}
+
+/* ==========================================================================
+   Mobile & Tablet Navigation Menu Background Scroll Lock & Presentation
+   ========================================================================== */
+
+/* Freeze background scrolling while menu is active */
+html.menu-scroll-locked,
+body.menu-scroll-locked {
+  overflow: hidden !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+html.menu-scroll-locked {
+  padding-right: var(--locked-scrollbar-width, 0px);
+}
+
+.menu-scroll-locked .header-sticky {
+  padding-right: var(--locked-scrollbar-width, 0px);
+}
+
+/* Mobile Menu Backdrop Dims Background Page */
+.navbar-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 1015; /* Sits below header-sticky (z-index 1020) and above page content */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.navbar-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Mobile & Tablet Collapsible Menu Container Styling */
+@media (max-width: 1199.98px) {
+  .navbar-collapse {
+    background: var(--surface-card);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    margin-top: 0.85rem;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+    max-height: calc(100vh - 90px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  [data-theme="dark"] .navbar-collapse {
+    background: #1E293B;
+    border-color: #334155;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  .navbar-collapse .navbar-menu {
+    margin-bottom: 1rem !important;
+    width: 100%;
+  }
+
+  .navbar-collapse .nav-link {
+    padding: 10px 14px !important;
+    border-radius: var(--radius-sm);
+  }
+
+  .navbar-collapse .dropdown-menu {
+    border: 1px solid var(--border-color);
+    box-shadow: none;
+    background: var(--surface-secondary);
+    margin-top: 6px;
+    margin-bottom: 8px;
+    padding: 6px;
+  }
+
+  [data-theme="dark"] .navbar-collapse .dropdown-menu {
+    background: #0F172A;
+    border-color: #334155;
+  }
+
+  .navbar-toggler i {
+    transition: transform 0.25s ease;
   }
 }
 
